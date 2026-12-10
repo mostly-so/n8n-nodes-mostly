@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-mostly",
+  "version": "0.1.0",
+  "description": "n8n nodes for Mostly: schedule and publish social posts to TikTok, Instagram, YouTube, LinkedIn, X and Facebook, and trigger workflows when posts go live or fail.",
+  "license": "MIT",
+  "homepage": "https://mostly.so/integrations/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "mostly",
+    "social media",
+    "scheduler",
+    "tiktok",
+    "instagram",
+    "youtube",
+    "linkedin"
+  ],
+  "author": {
+    "name": "Mostly So Labs",
+    "email": "hello@mostly.so"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mostly-so/n8n-nodes-mostly.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/MostlyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Mostly/Mostly.node.js",
+      "dist/nodes/Mostly/MostlyTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.5.5",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
