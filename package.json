@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-mostly",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n nodes for Mostly: schedule and publish social posts to TikTok, Instagram, YouTube, LinkedIn, X and Facebook, and trigger workflows when posts go live or fail.",
   "license": "MIT",
   "homepage": "https://mostly.so/integrations/n8n",

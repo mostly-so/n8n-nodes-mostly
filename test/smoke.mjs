@@ -92,7 +92,7 @@ ok(many.length >= 1 && many.length <= 3 && many.every((p) => p.status === 'DRAFT
 
 // Post: Publish Draft (scheduled far ahead, never goes out)
 const published = (
-	await run({ resource: 'post', operation: 'publish', postId: created.id, when: 'saved', scheduledFor: '2099-01-01T09:00:00' })
+	await run({ resource: 'post', operation: 'publish', postId: created.id, when: 'saved', publishOptions: { scheduledFor: '2099-01-01T09:00:00' } })
 )[0];
 ok(published.status === 'SCHEDULED' && published.scheduledFor?.startsWith('2099'), `publish → ${published.status} ${published.scheduledFor}`);
 

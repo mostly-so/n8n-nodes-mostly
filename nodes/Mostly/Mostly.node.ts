@@ -152,6 +152,7 @@ export class Mostly implements INodeType {
 				displayName: 'Post To',
 				name: 'postTo',
 				type: 'options',
+				required: true,
 				default: 'accounts',
 				displayOptions: { show: { resource: ['post'], operation: ['create'] } },
 				options: [
@@ -274,24 +275,34 @@ export class Mostly implements INodeType {
 				displayName: 'When',
 				name: 'when',
 				type: 'options',
+				required: true,
 				default: 'saved',
 				displayOptions: { show: { resource: ['post'], operation: ['publish'] } },
 				options: [
 					{
 						name: "At the Draft's Saved Time",
 						value: 'saved',
-						description: 'Use the time saved on the draft, or Scheduled For if you set it',
+						description: 'Use the time saved on the draft, or a new time from Options',
 					},
 					{ name: 'Now', value: 'now', description: 'Publish right away' },
 				],
 			},
 			{
-				displayName: 'Scheduled For',
-				name: 'scheduledFor',
-				type: 'dateTime',
-				default: '',
+				displayName: 'Options',
+				name: 'publishOptions',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
 				displayOptions: { show: { resource: ['post'], operation: ['publish'], when: ['saved'] } },
-				description: "Overrides the draft's saved time",
+				options: [
+					{
+						displayName: 'Scheduled For',
+						name: 'scheduledFor',
+						type: 'dateTime',
+						default: '',
+						description: "Overrides the draft's saved time",
+					},
+				],
 			},
 
 			// ---- post:getAll ----
@@ -403,7 +414,8 @@ export class Mostly implements INodeType {
 					if (when === 'now') {
 						body.scheduledFor = null;
 					} else {
-						const scheduledFor = toIsoDate(this.getNodeParameter('scheduledFor', i, ''));
+						const options = this.getNodeParameter('publishOptions', i, {}) as IDataObject;
+						const scheduledFor = toIsoDate(options.scheduledFor);
 						if (scheduledFor) body.scheduledFor = scheduledFor;
 					}
 					await mostlyApiRequest.call(this, 'POST', `/posts/${id}/publish`, body);

@@ -67,6 +67,10 @@ Dates without a time zone are read in your n8n instance's time zone.
 
 ## Version history
 
+### 0.1.1
+
+Post To and When are required fields, and Publish Draft's Scheduled For sits under Options.
+
 ### 0.1.0
 
 First release: Post (Create, Publish Draft, Get, Get Many, Delete), Account (Get Many), and the Mostly Trigger for Post Published and Post Failed.
