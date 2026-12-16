@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Errors show Mostly's own message (for example, why a post was rejected) instead of n8n's generic one for the status code.
+
 ## 0.1.1
 
 - Post To and When are now required fields; Publish Draft's Scheduled For moved under Options.

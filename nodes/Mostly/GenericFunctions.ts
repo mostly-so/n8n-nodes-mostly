@@ -49,9 +49,12 @@ export async function mostlyApiRequest(
 			options,
 		)) as IDataObject;
 	} catch (error) {
-		throw new NodeApiError(this.getNode(), error as JsonObject, {
-			message: apiErrorMessage(error),
-		});
+		const message = apiErrorMessage(error);
+		const apiError = new NodeApiError(this.getNode(), error as JsonObject, { message });
+		// n8n's request helper already throws a NodeApiError, and wrapping one returns it unchanged
+		// with n8n's generic message, so set Mostly's message on it.
+		if (message) apiError.message = message;
+		throw apiError;
 	}
 }
 
@@ -63,8 +66,11 @@ interface MostlyErrorBody {
 
 /** Mostly answers errors as { error: CODE, message, issues? }; surface the message and issues. */
 function apiErrorMessage(error: unknown): string | undefined {
-	const response = (error as { response?: { body?: unknown; data?: unknown } }).response;
-	const body = (response?.body ?? response?.data) as MostlyErrorBody | undefined;
+	const { context, response } = error as {
+		context?: { data?: unknown };
+		response?: { body?: unknown; data?: unknown };
+	};
+	const body = (context?.data ?? response?.body ?? response?.data) as MostlyErrorBody | undefined;
 	if (!body || typeof body !== 'object') return undefined;
 	let message = body.message ?? body.error;
 	if (message && body.issues?.length) {
