@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Mostly](https://mostly.so) in your n8n workflows.
 
-Mostly researches, makes and publishes social content. With this node you can schedule and publish posts to TikTok, Instagram, YouTube, LinkedIn, X and Facebook, and start a workflow when a post goes live or fails.
+Mostly researches, makes and publishes social content. With this node you can schedule and publish posts to TikTok, Instagram, YouTube, LinkedIn, X, Facebook, Bluesky and Google Business, and start a workflow when a post goes live or fails.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/n8n-community-license/) workflow automation platform.
 
@@ -66,6 +66,14 @@ Dates without a time zone are read in your n8n instance's time zone.
 - [Webhooks and signatures](https://mostly.so/docs/api/webhooks)
 
 ## Version history
+
+### 0.1.3
+
+Bluesky and Google Business are now platform choices.
+
+### 0.1.2
+
+Errors show Mostly's own message instead of n8n's generic one.
 
 ### 0.1.1
 

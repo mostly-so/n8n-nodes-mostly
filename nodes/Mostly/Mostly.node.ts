@@ -47,7 +47,7 @@ export class Mostly implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Schedule and publish social posts to TikTok, Instagram, YouTube, LinkedIn, X and Facebook with Mostly',
+			'Schedule and publish social posts to TikTok, Instagram, YouTube, LinkedIn, X, Facebook, Bluesky and Google Business with Mostly',
 		defaults: {
 			name: 'Mostly',
 		},
@@ -187,7 +187,7 @@ export class Mostly implements INodeType {
 				required: true,
 				default: [],
 				displayOptions: { show: { resource: ['post'], operation: ['create'], postTo: ['platforms'] } },
-				description: 'TikTok, Instagram and YouTube need media',
+				description: 'TikTok, Instagram and YouTube need media. Google Business takes text with at most one photo, no video.',
 			},
 			{
 				displayName: 'Mode',

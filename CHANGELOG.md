@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Bluesky and Google Business are now platform choices when creating and filtering posts.
+
 ## 0.1.2
 
 - Errors show Mostly's own message (for example, why a post was rejected) instead of n8n's generic one for the status code.

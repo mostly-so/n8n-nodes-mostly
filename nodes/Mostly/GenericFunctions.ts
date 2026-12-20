@@ -12,7 +12,9 @@ import { NodeApiError } from 'n8n-workflow';
 export const BASE_URL = 'https://mostly.so/api/v1';
 
 export const PLATFORM_OPTIONS = [
+	{ name: 'Bluesky', value: 'BLUESKY' },
 	{ name: 'Facebook', value: 'FACEBOOK' },
+	{ name: 'Google Business', value: 'GOOGLE_BUSINESS' },
 	{ name: 'Instagram', value: 'INSTAGRAM' },
 	{ name: 'LinkedIn', value: 'LINKEDIN' },
 	{ name: 'TikTok', value: 'TIKTOK' },
