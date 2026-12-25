@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Threads, Discord, Mastodon, Telegram and Slack (beta) are now platform choices when creating and filtering posts.
+
 ## 0.1.3
 
 - Bluesky and Google Business are now platform choices when creating and filtering posts.

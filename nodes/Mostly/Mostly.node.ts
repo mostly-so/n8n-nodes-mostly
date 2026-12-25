@@ -47,7 +47,7 @@ export class Mostly implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Schedule and publish social posts to TikTok, Instagram, YouTube, LinkedIn, X, Facebook, Bluesky and Google Business with Mostly',
+			'Schedule and publish social posts to TikTok, Instagram, YouTube, LinkedIn, X, Facebook, Threads, Bluesky, Google Business, Discord, Mastodon, Telegram and Slack (beta) with Mostly',
 		defaults: {
 			name: 'Mostly',
 		},

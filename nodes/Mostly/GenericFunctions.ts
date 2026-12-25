@@ -13,10 +13,15 @@ export const BASE_URL = 'https://mostly.so/api/v1';
 
 export const PLATFORM_OPTIONS = [
 	{ name: 'Bluesky', value: 'BLUESKY' },
+	{ name: 'Discord', value: 'DISCORD' },
 	{ name: 'Facebook', value: 'FACEBOOK' },
 	{ name: 'Google Business', value: 'GOOGLE_BUSINESS' },
 	{ name: 'Instagram', value: 'INSTAGRAM' },
 	{ name: 'LinkedIn', value: 'LINKEDIN' },
+	{ name: 'Mastodon', value: 'MASTODON' },
+	{ name: 'Slack', value: 'SLACK' },
+	{ name: 'Telegram', value: 'TELEGRAM' },
+	{ name: 'Threads', value: 'THREADS' },
 	{ name: 'TikTok', value: 'TIKTOK' },
 	{ name: 'X (Twitter)', value: 'TWITTER' },
 	{ name: 'YouTube', value: 'YOUTUBE' },
